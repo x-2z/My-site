@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي والتقني - راشد الجحدلي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --accent-color: #58a6ff;
+            --accent-purple: #8a5cf5;
+            --text-main: #c9d1d9;
+            --text-bright: #f0f6fc;
+            --text-muted: #8b949e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+        }
+
+        /* Profile Header */
+        .profile-header {
+            background: linear-gradient(135deg, rgba(22,27,34,1) 0%, rgba(26,32,44,1) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-purple));
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(88, 166, 255, 0.1);
+            color: var(--accent-color);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            color: var(--text-bright);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+        }
+
+        .bio {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 16px;
+            margin-top: 16px;
+        }
+
+        /* Section Styling */
+        .section-title {
+            color: var(--text-bright);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 32px 0 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--border-color);
+        }
+
+        /* Cards & Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--text-muted);
+        }
+
+        .card h3 {
+            color: var(--text-bright);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Skills Badges */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .skill-badge {
+            background-color: #21262d;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Links List - Updated for UX */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-bright);
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .link-btn:hover {
+            background-color: #21262d;
+            border-color: var(--accent-color);
+        }
+
+        .link-info strong {
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--text-bright);
+        }
+
+        .link-btn:hover .link-info strong {
+            color: var(--accent-color);
+        }
+
+        .user-id {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: monospace, sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .link-btn:hover .user-id {
+            color: var(--text-bright);
+            background-color: rgba(88, 166, 255, 0.1);
+            border-color: rgba(88, 166, 255, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Profile -->
+        <div class="profile-header">
+            <span class="tag">الأنظمة • العتاد • تجربة المستخدم</span>
+            <h1>راشد الجحدلي</h1>
+            <p class="subtitle">مهتم بتحسين الأنظمة، أداء العتاد، وتصميم تجربة واجهات المستخدم (UI/UX)</p>
+            <p class="bio">
+                شغوف بالتحسين العميق لأداء الأنظمة (System Tuning) وتخفيض زمن الاستجابة، مع اهتمام خاص بتصميم واجهات بسيطة وسلسة تسهل تجربة المستخدم وتجعل التعامل مع التقنية أكثر كفاءة وجمالية.
+            </p>
+        </div>
+
+        <!-- Links Section (UX Enhanced) -->
+        <div class="section-title">روابط وقنوات التواصل</div>
+        <div class="links-list">
+            <a href="https://github.com/x-2z" target="_blank" class="link-btn">
+                <div class="link-info"><strong>حساب GitHub</strong></div>
+                <span class="user-id" dir="ltr">x-2z</span>
+            </a>
+            <a href="https://x.com/N1JM_" target="_blank" class="link-btn">
+                <div class="link-info"><strong>حساب منصة X</strong></div>
+                <span class="user-id" dir="ltr">@N1JM_</span>
+            </a>
+            <a href="https://tiktok.com/@njmx.r" target="_blank" class="link-btn">
+                <div class="link-info"><strong>حساب TikTok</strong></div>
+                <span class="user-id" dir="ltr">@njmx.r</span>
+            </a>
+            <a href="mailto:lor7or@gmail.com" class="link-btn">
+                <div class="link-info"><strong>البريد الإلكتروني</strong></div>
+                <span class="user-id" dir="ltr">lor7or@gmail.com</span>
+            </a>
+            <a href="tel:0510575009" class="link-btn">
+                <div class="link-info"><strong>رقم الجوال</strong></div>
+                <span class="user-id" dir="ltr">0510575009</span>
+            </a>
+        </div>
+
+        <!-- Skills Section -->
+        <div class="section-title">المهارات والاهتمامات التقنية</div>
+        <div class="skills-container">
+            <span class="skill-badge">UI/UX Design</span>
+            <span class="skill-badge">Interface Simplification</span>
+            <span class="skill-badge">Linux / Arch (CachyOS)</span>
+            <span class="skill-badge">Kernel Tuning</span>
+            <span class="skill-badge">Latency Optimization</span>
+            <span class="skill-badge">System Hardware</span>
+            <span class="skill-badge">Cybersecurity Basics</span>
+            <span class="skill-badge">Python / C++</span>
+        </div>
+
+        <!-- Focus Areas -->
+        <div class="section-title">مجالات التخصص والميول</div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>تصميم الواجهات وتجربة المستخدم (UI/UX)</h3>
+                <p>تبسيط الواجهات المعقدة وجعلها أكثر مرونة وسهولة في الاستخدام للمستخدم النهائي.</p>
+            </div>
+            <div class="card">
+                <h3>تحسين الأداء (System Tuning)</h3>
+                <p>تعديل النواة وموارد النظام للحصول على أعلى استقرار وأقل زمن استجابة للعتاد.</p>
+            </div>
+        </div>
+
+        <footer>
+            مستضاف عبر GitHub Pages • 2026
+        </footer>
+    </div>
+
+</body>
+</html>
